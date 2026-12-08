@@ -1,0 +1,19 @@
+﻿Build started 08.12.2026 20:25:47.
+     1>Project "Z:\sada\CvGameCoreDLL\CvGameCoreDLL.vcxproj" on node 2 (build target(s)).
+     1>Build:
+         set TARGET=Release
+         nmake source_list /NOLOGO
+         nmake fastdep /NOLOGO
+         nmake dll /NOLOGO
+         Building source list
+         Running fastdep
+         	COPY "temp_files\Release\CvGameCoreDLL.dll" "Release\CvGameCoreDLL.dll"
+                 1 file(s) copied.
+         	COPY "Release\CvGameCoreDLL.dll" "..\Assets\."
+         System nie może odnaleźć określonej ścieżki.
+                 0 file(s) copied.
+     1>Done Building Project "Z:\sada\CvGameCoreDLL\CvGameCoreDLL.vcxproj" (build target(s)).
+
+Build succeeded.
+
+Time Elapsed 00:00:02.83
