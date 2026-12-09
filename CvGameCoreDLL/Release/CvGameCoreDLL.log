@@ -1,4 +1,4 @@
-﻿Build started 09.12.2026 17:15:13.
+﻿Build started 09.12.2026 19:30:21.
      1>Project "Z:\sada\i-CVgamecoredll\CvGameCoreDLL\CvGameCoreDLL.vcxproj" on node 2 (build target(s)).
      1>Build:
          set TARGET=Release
@@ -7,7 +7,7 @@
          nmake dll /NOLOGO
          Building source list
          Running fastdep
-         CvSelectionGroup.cpp
+         CvPlayer.cpp
          Linking DLL
             Creating library temp_files\Release\CvGameCoreDLL.lib and object temp_files\Release\CvGameCoreDLL.exp
      1>LINK : warning LNK4089: all references to 'KERNEL32.dll' discarded by /OPT:REF
@@ -19,4 +19,4 @@
 
 Build succeeded.
 
-Time Elapsed 00:01:49.68
+Time Elapsed 00:01:58.92

@@ -12635,7 +12635,6 @@ void CvPlayer::doGold()
 void CvPlayer::doResearch()
 {
 	bool bForceResearchChoice;
-	int iOverflowResearch;
 
 	CyArgsList argsList;
 	argsList.add(getID());
@@ -12668,14 +12667,12 @@ void CvPlayer::doResearch()
 		TechTypes eCurrentTech = getCurrentResearch();
 		if (eCurrentTech == NO_TECH)
 		{
-			int iOverflow = (100 * calculateResearchRate()) / std::max(1, calculateResearchModifier(eCurrentTech));
-			changeOverflowResearch(iOverflow);
+			setOverflowResearch(0);
 		}
 		else
 		{
-			iOverflowResearch = (getOverflowResearch() * calculateResearchModifier(eCurrentTech)) / 100;
 			setOverflowResearch(0);
-			GET_TEAM(getTeam()).changeResearchProgress(eCurrentTech, (calculateResearchRate() + iOverflowResearch), getID());
+			GET_TEAM(getTeam()).changeResearchProgress(eCurrentTech, calculateResearchRate(), getID());
 		}
 
 		if (bForceResearchChoice)
