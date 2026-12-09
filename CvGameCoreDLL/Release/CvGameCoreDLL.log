@@ -1,5 +1,5 @@
-﻿Build started 08.12.2026 20:25:47.
-     1>Project "Z:\sada\CvGameCoreDLL\CvGameCoreDLL.vcxproj" on node 2 (build target(s)).
+﻿Build started 09.12.2026 17:15:13.
+     1>Project "Z:\sada\i-CVgamecoredll\CvGameCoreDLL\CvGameCoreDLL.vcxproj" on node 2 (build target(s)).
      1>Build:
          set TARGET=Release
          nmake source_list /NOLOGO
@@ -7,13 +7,16 @@
          nmake dll /NOLOGO
          Building source list
          Running fastdep
+         CvSelectionGroup.cpp
+         Linking DLL
+            Creating library temp_files\Release\CvGameCoreDLL.lib and object temp_files\Release\CvGameCoreDLL.exp
+     1>LINK : warning LNK4089: all references to 'KERNEL32.dll' discarded by /OPT:REF
          	COPY "temp_files\Release\CvGameCoreDLL.dll" "Release\CvGameCoreDLL.dll"
                  1 file(s) copied.
          	COPY "Release\CvGameCoreDLL.dll" "..\Assets\."
-         System nie może odnaleźć określonej ścieżki.
-                 0 file(s) copied.
-     1>Done Building Project "Z:\sada\CvGameCoreDLL\CvGameCoreDLL.vcxproj" (build target(s)).
+                 1 file(s) copied.
+     1>Done Building Project "Z:\sada\i-CVgamecoredll\CvGameCoreDLL\CvGameCoreDLL.vcxproj" (build target(s)).
 
 Build succeeded.
 
-Time Elapsed 00:00:02.83
+Time Elapsed 00:01:49.68

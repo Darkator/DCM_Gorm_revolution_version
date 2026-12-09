@@ -3082,7 +3082,6 @@ int CvSelectionGroup::getBombardTurns(CvCity* pCity)
 		}
 	}
 
-
 	if( pCity->getTotalDefense(bIgnoreBuildingDefense) == 0 )
 	{
 		return 0;
@@ -3097,8 +3096,6 @@ int CvSelectionGroup::getBombardTurns(CvCity* pCity)
 		iBombardTurns += (GC.getMAX_CITY_DEFENSE_DAMAGE() * iTotalBombardRate) - 1;
 		iBombardTurns /= std::max(1, (GC.getMAX_CITY_DEFENSE_DAMAGE() * iTotalBombardRate));
 	}
-
-	//if( gUnitLogLevel > 2 ) logBBAI("      Bombard of %S will take %d turns at rate %d and current damage %d with bombard def %d", pCity->getName().GetCString(), iBombardTurns, iTotalBombardRate, pCity->getDefenseDamage(), (bIgnoreBuildingDefense ? 0 : pCity->getBuildingBombardDefense()));
 
 	return iBombardTurns;
 }

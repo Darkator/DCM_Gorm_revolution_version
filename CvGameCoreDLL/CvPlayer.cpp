@@ -2518,33 +2518,6 @@ void CvPlayer::doTurn()
 		pLoopCity->doTurn();
 	}
 
-/************************************************************************************************/
-/* DCM									   START				04/19/09           Johny Smith  */
-/************************************************************************************************/
-	// Dale - SA: Opp Fire START
-	CvUnit* pLoopUnit;
-	//if (GC.isDCM_OPP_FIRE())
-	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_OPP_FIRE))
-	{
-		for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
-		{
-			pLoopUnit->doOpportunityFire();
-		}
-	}
-	// Dale - SA: Opp Fire END
-	// Dale - SA: Active Defense START
-	//if (GC.isDCM_ACTIVE_DEFENSE())
-	if (GC.getGameINLINE().isOption(GAMEOPTION_DCM_ACTIVE_DEFENSE))
-	{
-		for (pLoopUnit = firstUnit(&iLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iLoop))
-		{
-			pLoopUnit->doActiveDefense();
-		}
-	}
-	// Dale - SA: Active Defense END
-/************************************************************************************************/
-/* DCM                                     END                                                  */
-/************************************************************************************************/
 	if (getGoldenAgeTurns() > 0)
 	{
 		changeGoldenAgeTurns(-1);
@@ -12662,6 +12635,7 @@ void CvPlayer::doGold()
 void CvPlayer::doResearch()
 {
 	bool bForceResearchChoice;
+	int iOverflowResearch;
 
 	CyArgsList argsList;
 	argsList.add(getID());
@@ -12694,12 +12668,14 @@ void CvPlayer::doResearch()
 		TechTypes eCurrentTech = getCurrentResearch();
 		if (eCurrentTech == NO_TECH)
 		{
-			setOverflowResearch(0);
+			int iOverflow = (100 * calculateResearchRate()) / std::max(1, calculateResearchModifier(eCurrentTech));
+			changeOverflowResearch(iOverflow);
 		}
 		else
 		{
+			iOverflowResearch = (getOverflowResearch() * calculateResearchModifier(eCurrentTech)) / 100;
 			setOverflowResearch(0);
-			GET_TEAM(getTeam()).changeResearchProgress(eCurrentTech, calculateResearchRate(), getID());
+			GET_TEAM(getTeam()).changeResearchProgress(eCurrentTech, (calculateResearchRate() + iOverflowResearch), getID());
 		}
 
 		if (bForceResearchChoice)
